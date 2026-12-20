@@ -11,5 +11,8 @@ fn main() {
 
     let low = locale_contrast::check_ratio(400, 500);
     assert(low.ok && !low.pass_aa && !low.pass_aaa);
+    assert(locale_contrast::contrast_diagnostic(0) == "ok");
+    assert(locale_contrast::contrast_diagnostic(1) == "luminance_out_of_range");
+    assert(locale_contrast::contrast_diagnostic(99) == "unknown_error");
     print("E2E OK");
 }
