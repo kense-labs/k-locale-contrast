@@ -11,14 +11,14 @@ struct ContrastResult {
     pass_aaa:   bool = false,
 }
 
-fn contrast_diagnostic(rc: i64) -> const u8[:] {
+inline fn contrast_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "luminance_out_of_range"; }
     return "unknown_error";
 }
 
 // lum_fg, lum_bg in [0, 1000] representing [0.0, 1.0]
-fn check_ratio(lum_fg: i64, lum_bg: i64) -> ContrastResult {
+inline fn check_ratio(lum_fg: i64, lum_bg: i64) -> ContrastResult {
     if lum_fg < 0 || lum_fg > 1000 || lum_bg < 0 || lum_bg > 1000 {
         return ContrastResult { ok: false, rc: 1, .. };
     }
